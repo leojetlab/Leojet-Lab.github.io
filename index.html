@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeoJet Lab — 质量与可靠性工程实验室</title>
+<meta name="description" content="LeoJet Lab：一个专注制造业质量与可靠性工程的个人实验室，记录工业视觉检测、可靠性数据分析与质量工具开发的实验与方法论。">
+<style>
+  :root{
+    --bg:#0f172a; --bg2:#1e293b; --fg:#e2e8f0; --muted:#94a3b8;
+    --accent:#f59e0b; --accent2:#2563eb; --card:#16213a; --line:#273449;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,sans-serif;
+       background:var(--bg);color:var(--fg);line-height:1.7}
+  a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  /* Header */
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(15,23,42,.9);backdrop-filter:blur(8px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:800;font-size:1.15rem;color:var(--fg)} .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:20px;align-items:center;list-style:none}
+  .nav-links a{color:var(--muted);font-size:.95rem} .nav-links a:hover{color:var(--fg)}
+  .lang-btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;
+            padding:4px 12px;cursor:pointer;font-size:.85rem}
+  .lang-btn:hover{color:var(--fg);border-color:var(--accent)}
+  /* Hero */
+  .hero{padding:96px 0 64px;text-align:center}
+  .hero h1{font-size:2.4rem;line-height:1.3;margin-bottom:16px}
+  .hero h1 em{color:var(--accent);font-style:normal}
+  .hero p{color:var(--muted);max-width:640px;margin:0 auto 32px;font-size:1.05rem}
+  .btn{display:inline-block;background:var(--accent);color:#0f172a;font-weight:700;
+       padding:12px 28px;border-radius:8px;margin:0 6px}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
+  .btn:hover{text-decoration:none;opacity:.9}
+  /* Sections */
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-size:1.5rem;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:32px;font-size:.95rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;
+        transition:transform .15s,border-color .15s}
+  .card:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .card .tag{display:inline-block;font-size:.72rem;color:var(--accent);border:1px solid var(--accent);
+             border-radius:99px;padding:2px 10px;margin-bottom:12px}
+  .card h3{font-size:1.05rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.9rem}
+  /* About */
+  .about p{color:var(--muted);max-width:720px;margin-bottom:16px}
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.85rem;text-align:center}
+  /* i18n */
+  [data-en]{display:none}
+  html.en [data-en]{display:block}
+  html.en [data-en].inline{display:inline}
+  html.en [data-zh]{display:none}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <nav class="nav">
+    <div class="logo">LeoJet<span> Lab</span></div>
+    <ul class="nav-links">
+      <li><a href="#projects" data-zh>项目</a><a href="#projects" data-en style="display:none">Projects</a></li>
+      <li><a href="#notes" data-zh>笔记</a><a href="#notes" data-en style="display:none">Notes</a></li>
+      <li><a href="#about" data-zh>关于</a><a href="#about" data-en style="display:none">About</a></li>
+      <li><button class="lang-btn" onclick="toggleLang()" id="langBtn">EN</button></li>
+    </ul>
+  </nav>
+</div></header>
+
+<!-- HERO -->
+<div class="hero"><div class="wrap">
+  <h1 data-zh>把<em>质量与可靠性</em>，<br>做成看得见的实验</h1>
+  <h1 data-en style="display:none">Making <em>Quality &amp; Reliability</em><br>Visible, One Experiment at a Time</h1>
+  <p data-zh>LeoJet Lab 是一个专注于制造业质量与可靠性工程的个人实验室，
+     记录工业视觉检测、可靠性数据分析与质量工具开发的实践与方法论。</p>
+  <p data-en style="display:none">LeoJet Lab is a personal lab for quality &amp; reliability engineering
+     in manufacturing — documenting hands-on work in industrial vision inspection,
+     reliability data analysis, and quality tooling.</p>
+  <div>
+    <a class="btn" href="#projects" data-zh>查看实验项目</a>
+    <a class="btn" href="#projects" data-en style="display:none">View Experiments</a>
+    <a class="btn ghost" href="#about" data-zh>了解这个实验室</a>
+    <a class="btn ghost" href="#about" data-en style="display:none">About the Lab</a>
+  </div>
+</div></div>
+
+<!-- FOCUS AREAS -->
+<section id="focus"><div class="wrap">
+  <h2 data-zh>研究方向</h2><h2 data-en style="display:none">Focus Areas</h2>
+  <p class="sub" data-zh>三个长期深耕的赛道</p>
+  <p class="sub" data-en style="display:none">Three tracks I keep iterating on</p>
+  <div class="grid">
+    <div class="card">
+      <div class="tag" data-zh>核心</div><div class="tag" data-en style="display:none">Core</div>
+      <h3 data-zh>质量与可靠性工程</h3><h3 data-en style="display:none">Quality &amp; Reliability Engineering</h3>
+      <p data-zh>SPC、FMEA、Weibull 分析、寿命试验设计——把教科书方法落地到真实产线问题。</p>
+      <p data-en style="display:none">SPC, FMEA, Weibull analysis, life-test design — bringing textbook methods onto real production lines.</p>
+    </div>
+    <div class="card">
+      <div class="tag" data-zh>增长</div><div class="tag" data-en style="display:none">Growing</div>
+      <h3 data-zh>工业视觉检测</h3><h3 data-en style="display:none">Industrial Vision Inspection</h3>
+      <p data-zh>缺陷检测、光学方案评估、深度学习与传统算法的对比实验——让"看不见的缺陷"可见。</p>
+      <p data-en style="display:none">Defect detection, optics evaluation, DL vs. classical algorithms — making invisible defects visible.</p>
+    </div>
+    <div class="card">
+      <div class="tag" data-zh>工具</div><div class="tag" data-en style="display:none">Tooling</div>
+      <h3 data-zh>质量工具开发</h3><h3 data-en style="display:none">Quality Tooling</h3>
+      <p data-zh>用 Python 把重复性的质量分析工作自动化：报表、控制图、数据清洗脚本，全部开源。</p>
+      <p data-en style="display:none">Automating repetitive quality work in Python: reports, control charts, data-cleaning scripts — all open source.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- PROJECTS -->
+<section id="projects"><div class="wrap">
+  <h2 data-zh>精选实验项目</h2><h2 data-en style="display:none">Featured Experiments</h2>
+  <p class="sub" data-zh>每个项目 = 一个真实问题 → 实验过程 → 结果复盘</p>
+  <p class="sub" data-en style="display:none">Each project = a real problem → experiment → retrospective</p>
+  <div class="grid">
+    <div class="card">
+      <div class="tag" data-zh>待上线 · 项目 01</div><div class="tag" data-en style="display:none">Coming soon · #01</div>
+      <h3 data-zh>项目标题（占位）</h3><h3 data-en style="display:none">Project Title (placeholder)</h3>
+      <p data-zh>一句话说明它解决了什么问题、用了什么方法、结果如何。附 GitHub 链接与演示。</p>
+      <p data-en style="display:none">One line: the problem, the method, the outcome. With GitHub repo and demo.</p>
+    </div>
+    <div class="card">
+      <div class="tag" data-zh>待上线 · 项目 02</div><div class="tag" data-en style="display:none">Coming soon · #02</div>
+      <h3 data-zh>项目标题（占位）</h3><h3 data-en style="display:none">Project Title (placeholder)</h3>
+      <p data-zh>一句话说明它解决了什么问题、用了什么方法、结果如何。附 GitHub 链接与演示。</p>
+      <p data-en style="display:none">One line: the problem, the method, the outcome. With GitHub repo and demo.</p>
+    </div>
+    <div class="card">
+      <div class="tag" data-zh>待上线 · 项目 03</div><div class="tag" data-en style="display:none">Coming soon · #03</div>
+      <h3 data-zh>项目标题（占位）</h3><h3 data-en style="display:none">Project Title (placeholder)</h3>
+      <p data-zh>一句话说明它解决了什么问题、用了什么方法、结果如何。附 GitHub 链接与演示。</p>
+      <p data-en style="display:none">One line: the problem, the method, the outcome. With GitHub repo and demo.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- NOTES -->
+<section id="notes"><div class="wrap">
+  <h2 data-zh>实验笔记</h2><h2 data-en style="display:none">Lab Notes</h2>
+  <p class="sub" data-zh>持续更新的方法论与踩坑记录</p>
+  <p class="sub" data-en style="display:none">Ongoing notes on methods and lessons learned</p>
+  <div class="grid">
+    <div class="card">
+      <div class="tag" data-zh>笔记</div><div class="tag" data-en style="display:none">Note</div>
+      <h3 data-zh>文章标题（占位）</h3><h3 data-en style="display:none">Post Title (placeholder)</h3>
+      <p data-zh>摘要：这篇文章讲什么、对谁有用、读完能获得什么。</p>
+      <p data-en style="display:none">Summary: what it covers, who it's for, what you'll take away.</p>
+    </div>
+    <div class="card">
+      <div class="tag" data-zh>笔记</div><div class="tag" data-en style="display:none">Note</div>
+      <h3 data-zh>文章标题（占位）</h3><h3 data-en style="display:none">Post Title (placeholder)</h3>
+      <p data-zh>摘要：这篇文章讲什么、对谁有用、读完能获得什么。</p>
+      <p data-en style="display:none">Summary: what it covers, who it's for, what you'll take away.</p>
+    </div>
+    <div class="card">
+      <div class="tag" data-zh>笔记</div><div class="tag" data-en style="display:none">Note</div>
+      <h3 data-zh>文章标题（占位）</h3><h3 data-en style="display:none">Post Title (placeholder)</h3>
+      <p data-zh>摘要：这篇文章讲什么、对谁有用、读完能获得什么。</p>
+      <p data-en style="display:none">Summary: what it covers, who it's for, what you'll take away.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ABOUT -->
+<section id="about" class="about"><div class="wrap">
+  <h2 data-zh>关于 LeoJet Lab</h2><h2 data-en style="display:none">About LeoJet Lab</h2>
+  <p data-zh>LeoJet Lab 是一个专注于制造业质量与可靠性工程的个人实验室。这里记录我在工业视觉检测、
+     可靠性数据分析、质量工具开发等方向上的实验、项目与方法论——把工程实践中最值得复用的部分，
+     沉淀成公开的知识资产。</p>
+  <p data-en style="display:none">LeoJet Lab is a personal lab dedicated to quality and reliability engineering
+     in manufacturing. It documents my experiments, projects, and playbooks in industrial vision inspection,
+     reliability data analysis, and quality tooling — turning hands-on engineering practice into open,
+     reusable knowledge.</p>
+  <p data-zh>如果你是制造行业的质量、工艺或可靠性工程师，这里的内容是为有真实产线问题的人写的：
+     少些空谈，多些可以直接拿去用的实验记录、脚本和模板。欢迎通过邮箱或 GitHub 与我交流。</p>
+  <p data-en style="display:none">If you're a quality, process, or reliability engineer dealing with real
+     production problems, this lab is written for you: less theory, more ready-to-use experiment records,
+     scripts, and templates. Reach me via email or GitHub.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <span data-zh>© 2026 LeoJet Lab · 用实验对抗不确定性</span>
+  <span data-en style="display:none">© 2026 LeoJet Lab · Fighting uncertainty with experiments</span>
+</div></footer>
+
+<script>
+function toggleLang(){
+  const html=document.documentElement;
+  html.classList.toggle('en');
+  const isEn=html.classList.contains('en');
+  document.getElementById('langBtn').textContent=isEn?'中':'EN';
+  localStorage.setItem('leojet-lang',isEn?'en':'zh');
+}
+if(localStorage.getItem('leojet-lang')==='en'){document.documentElement.classList.add('en');
+  document.getElementById('langBtn').textContent='中';}
+</script>
+</body>
+</html>
